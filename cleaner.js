@@ -74,7 +74,9 @@ function renderSummary(stats) {
     ["aria-* attrs",       r.ariaAttrs],
     ["event attrs",        r.eventAttrs],
     ["media-junk attrs",   r.mediaJunkAttrs],
+    ["framework attrs",    r.frameworkAttrs],
     ["wrappers unwrapped", r.wrappersUnwrapped],
+    ["empty elements",     r.emptyElements],
   ].filter(([, v]) => v > 0);
 
   els.summary.hidden = false;

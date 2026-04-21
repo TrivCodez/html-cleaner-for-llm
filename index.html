@@ -33,11 +33,14 @@
         <label><input type="checkbox" data-opt="removeAria" checked> <code>aria-*</code> (keep <code>aria-label</code>)</label>
         <label><input type="checkbox" data-opt="removeEvents" checked> event handlers (<code>on*</code>)</label>
         <label><input type="checkbox" data-opt="removeMediaJunk" checked> <code>srcset</code>, <code>loading</code>, <code>nonce</code>, &hellip;</label>
+        <label><input type="checkbox" data-opt="removeFrameworkAttrs" checked> framework attrs (<code>js*</code>, <code>__*</code>, <code>tabindex</code>, empty-valued)</label>
       </fieldset>
 
       <fieldset>
         <legend>Structure</legend>
-        <label><input type="checkbox" data-opt="collapseWrappers" checked> collapse empty wrapper divs/spans</label>
+        <label><input type="checkbox" data-opt="collapseWrappers" checked> collapse wrapper <code>div</code>/<code>span</code></label>
+        <label><input type="checkbox" data-opt="unwrapCustomElements" checked> unwrap custom elements (<code>&lt;c-wiz&gt;</code>, &hellip;)</label>
+        <label><input type="checkbox" data-opt="removeEmpty" checked> remove empty elements</label>
         <label><input type="checkbox" data-opt="collapseWhitespace" checked> collapse whitespace</label>
         <label><input type="checkbox" data-opt="bodyOnly"> output <code>&lt;body&gt;</code> only</label>
       </fieldset>
