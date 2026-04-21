@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Cleaner for LLMs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>HTML Cleaner for LLMs</h1>
+    <p class="tagline">Strip SVGs, scripts, styles, random classes and other noise &mdash; keep the structure an LLM needs to understand a page.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <fieldset>
+        <legend>Strip elements</legend>
+        <label><input type="checkbox" data-opt="removeScripts" checked> <code>&lt;script&gt;</code></label>
+        <label><input type="checkbox" data-opt="removeStyles" checked> <code>&lt;style&gt;</code></label>
+        <label><input type="checkbox" data-opt="removeSvg" checked> <code>&lt;svg&gt;</code></label>
+        <label><input type="checkbox" data-opt="removeNoscript" checked> <code>&lt;noscript&gt;</code></label>
+        <label><input type="checkbox" data-opt="removeIframe"> <code>&lt;iframe&gt;</code></label>
+        <label><input type="checkbox" data-opt="removeHeadMeta" checked> <code>&lt;link&gt;</code>/<code>&lt;meta&gt;</code> (keep description)</label>
+        <label><input type="checkbox" data-opt="removeComments" checked> HTML comments</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Strip attributes</legend>
+        <label><input type="checkbox" data-opt="removeClass" checked> <code>class</code></label>
+        <label><input type="checkbox" data-opt="removeStyle" checked> <code>style</code></label>
+        <label><input type="checkbox" data-opt="removeData" checked> <code>data-*</code></label>
+        <label><input type="checkbox" data-opt="removeAria" checked> <code>aria-*</code> (keep <code>aria-label</code>)</label>
+        <label><input type="checkbox" data-opt="removeEvents" checked> event handlers (<code>on*</code>)</label>
+        <label><input type="checkbox" data-opt="removeMediaJunk" checked> <code>srcset</code>, <code>loading</code>, <code>nonce</code>, &hellip;</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Structure</legend>
+        <label><input type="checkbox" data-opt="collapseWrappers" checked> collapse empty wrapper divs/spans</label>
+        <label><input type="checkbox" data-opt="collapseWhitespace" checked> collapse whitespace</label>
+        <label><input type="checkbox" data-opt="bodyOnly"> output <code>&lt;body&gt;</code> only</label>
+      </fieldset>
+    </section>
+
+    <section class="io">
+      <div class="pane">
+        <div class="pane-header">
+          <label for="input">Input HTML</label>
+          <div class="pane-actions">
+            <input type="file" id="file" accept=".html,.htm,text/html" hidden>
+            <button type="button" id="loadFile">Load file&hellip;</button>
+            <button type="button" id="clearInput">Clear</button>
+          </div>
+        </div>
+        <textarea id="input" spellcheck="false" placeholder="Paste HTML here, or load a file&hellip;"></textarea>
+        <div class="pane-stats" id="inputStats">&mdash;</div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-header">
+          <label for="output">Cleaned output</label>
+          <div class="pane-actions">
+            <button type="button" id="copy">Copy</button>
+            <button type="button" id="download">Download</button>
+          </div>
+        </div>
+        <textarea id="output" spellcheck="false" readonly placeholder="Cleaned HTML will appear here."></textarea>
+        <div class="pane-stats" id="outputStats">&mdash;</div>
+      </div>
+    </section>
+
+    <section class="summary" id="summary" hidden></section>
+  </main>
+
+  <footer>
+    <p>Runs entirely in your browser. Nothing is uploaded. <a href="https://github.com/" rel="noopener">Source</a></p>
+  </footer>
+
+  <script src="cleaner.js" type="module"></script>
+</body>
+</html>
